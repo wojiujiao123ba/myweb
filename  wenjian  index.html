@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>我的第一个网页</title>
+    <!-- 这里是 CSS 样式，用来改变网页的颜色和布局 -->
+    <style>
+        body {
+            font-family: sans-serif;
+            text-align: center;
+            padding-top: 50px;
+            margin: 0;
+            min-height: 100vh;
+            background-image: linear-gradient(180deg, #a1c4fd 0%, #c2e9fb 100%);
+            background-attachment: fixed; /* 让背景固定不随滚动条拉伸，防止变形 */
+            background-repeat: no-repeat;
+        }
+        h1 {
+            color: #ff4500; /* 橙红色文字 */
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            background-color: #008cba;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>你好，世界！</h1>
+    <p>这是我用 VS Code 编写的第一行 HTML 代码，我的前端之旅从此开始！</p>
+        <img src="myphoto.jpg" alt="我的本地照片" style="display: block; margin: 20px auto; border-radius: 12px; width: 800px;">
+
+    <!-- 这是一个按钮 -->
+    <button onclick="showAlert()">点我一下</button>
+
+    <!-- 这里是 JavaScript，用来实现点击按钮后的互动 -->
+    <script>
+        function showAlert() {
+            alert('🎉 恭喜你！成功触发了你的第一行 JavaScript 互动代码！');
+        }
+    </script>
+
+</body>
+</html>
