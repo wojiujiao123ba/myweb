@@ -2,46 +2,88 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <title>我的第一个网页</title>
-    <!-- 这里是 CSS 样式，用来改变网页的颜色和布局 -->
-    <style>
-        body {
-            font-family: sans-serif;
-            text-align: center;
-            padding-top: 50px;
-            margin: 0;
-            min-height: 100vh;
-            background-image: linear-gradient(180deg, #a1c4fd 0%, #c2e9fb 100%);
-            background-attachment: fixed; /* 让背景固定不随滚动条拉伸，防止变形 */
-            background-repeat: no-repeat;
-        }
-        h1 {
-            color: #ff4500; /* 橙红色文字 */
-        }
-        button {
-            padding: 10px 20px;
-            font-size: 16px;
-            background-color: #008cba;
-            color: white;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-        }
+    <title>智能变色器</title>
+<style>
+    /* ==================== 1. CSS 皮肤区域 ==================== */
+    body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        margin: 0;
+        /* 极其平滑的手机壁纸级渐变背景 */
+        min-height: 100vh;
+        background: linear-gradient(180deg, #a1c4fd 0%, #c2e9fb 100%);
+        nd-attachment: fixed;
+        nd-repeat: no-repeat;
+    }
+    /* 按钮的基础长相 */
+    button {
+        min-width: 130px;
+        padding: 12px 18px;
+        border: none;
+        border-radius: 10px;
+        background: #0c5f7b;
+        color: #fff;
+        font-size: 16px;
+        cursor: pointer;
+        /* 核心：告诉浏览器如果发生长相改变，请用 0.3 秒平滑过渡，拒绝生硬 */
+        transition: background  all 0.3s ease;
+    }
+    /* 鼠标悬停在按钮上时的炫酷特效 */
+    button:hover {
+        transform: scale(1.05); /* 放大到 1.05 倍 */
+        background:#0a4c64;    /* 颜色变深 */
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2); /* 加上一层高级的黑色阴影 */
+    }
     </style>
+   
 </head>
 <body>
-
-    <h1>你好，世界！</h1>
-    <p>这是我用 VS Code 编写的第一行 HTML 代码，我的前端之旅从此开始！</p>
-        <img src="myphoto.jpg" alt="我的本地照片" style="display: block; margin: 20px auto; border-radius: 12px; width: 800px;">
-
-    <!-- 这是一个按钮 -->
-    <button onclick="showAlert()">点我一下</button>
-
-    <!-- 这里是 JavaScript，用来实现点击按钮后的互动 -->
+    <!-- ==================== 2. HTML 骨架区域 ==================== -->
+    
+    <!-- 标题自成一行 -->
+    <h2 style="margin-top: 80px; color: #333;">第七关：智能变色计数器</h2>
+    <!-- 数字显示格：独立出来，有自己的超大空间。加了 transition 让变色也带呼吸感 -->
+    <div id="numberBox" style="font-size: 96px; font-weight: bold; margin: 40px 0; color: #008cba; transition: color 0.3s;">0</div>
+     <!-- 按钮大包裹盒：专门负责让三个按钮在下方整整齐齐地并排 */ -->
+    <div style="display: flex; justify-content: center; gap: 15px;">
+        <button onclick="decrease()"> - 减少 </button>
+        <button onclick="resetCount()"> 🔄 归零 </button>
+        <button onclick="increase()"> + 增加 </button>
+    </div>
+    <!-- ==================== 3. JavaScript 功能区域 ==================== -->
     <script>
-        function showAlert() {
-            alert('🎉 恭喜你！成功触发了你的第一行 JavaScript 互动代码！');
+        // 在脑子里准备一个电子记事本，记下初始数字是 0
+        let count = 0;
+        // 【公共检察官】每次数字变动后，立刻调用它来检查数字并自动更换颜色
+        function updateNumberBox() {
+            // 通过身份证精准抓住数字盒子
+            var box
+            //  开始智能思考判断
+            if (count > 0) {
+                box.style.color = "#4caf50"; // 🟢 如果大于 0，把字体变绿色
+            } else if (count < 0) {
+                box.style.color = "#ff4500"; // 🔴 如果小于 0，把字体变红色
+            } else {
+                box.style.color = "#2196f3"; // 🔵 如果等于 0，把字体变蓝色
+            }
+        }
+        // 遥控开关一：增加
+        function increase() {
+            count++; // 数字增加 1
+            document.getElementById("numberBox").innerText = count; // 把新数字刷到网页上
+            checkColor(); // 算完后，叫检察官出来换颜色
+        }
+        // 遥控开关二：减少
+        function decrease() {
+            count--; // 数字减少 1
+            document.getElementById("numberBox").innerText = count; // 把新数字刷到网页上
+            checkColor(); // 算完后，叫检察官出来换颜色
+        }
+        // 遥控开关三：归零
+        function resetCount() {
+            count = 0; // 数字归零
+            document.getElementById("numberBox").innerText = count; // 把 0 刷到网页上
+            checkColor(); // 算完后，叫检察官出来换颜色
         }
     </script>
 
