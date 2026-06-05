@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>我的专属导航主页</title>
+    <style>
+        /* ==================== 1. CSS 皮肤区域 ==================== */
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 0;
+            /* 换了一套更高级的黄粉渐变色背景 */
+            min-height: 100vh;
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            background-attachment: fixed;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        /* 导航卡片大包裹盒：让所有卡片在一行内并排，间距 20 像素 */
+        .nav-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;/* 如果手机屏幕太窄，卡片会自动折行 */
+            margin-top: 30px;
+        }
+         /* 每一个单独的导航方块卡片 */
+         .nav-card {
+            width: 120px;
+            padding: 20px 10px;
+            height: 150px;
+            background: #fffff;
+            border-radius: 16px;
+            text-decoration: none; /* 去掉链接默认的下划线 */
+            color: #333;
+            font-weight: bold;
+            font-size: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            transition: transform  all 0.3s ease; /* 平滑过渡 */
+        }
+        /* 🚀 鼠标悬停时的漂浮特效 */
+        .nav-card:hover {
+            transform: translateY(-8px); /* 向上漂浮 5 像素 */
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15); /* 阴影加深 */
+            color: #008acc; /* 文字变蓝 */
+        }
+    </style>
+    </head>
+    <body>
+
+         <!-- ==================== 2. HTML 骨架区域 ==================== -->
+         <!-- 个人头像（可以换成你自己的图片名字，这里先用网络占位图） -->
+            <img  src="myphoto.jpg" alt="头像" style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 4px solid #fff; box-shadow: 0 4px 15px rgba(0,0,0,0.1); margin-top: 40px;">
+            <!-- 大标题 -->
+            <h2 style="margin: 15px 0 5px; color: #333;">wojiujiao123ba 的秘密基地</h2>
+            <!-- 小标题 -->
+            <p style="color: #666; font-size: 14px; margin-bottom: 20px;">欢迎来到我的前端第一步专属导航页</p>
+            <!-- 导航大盒子开始 -->
+            <div class="nav-container">
+                <!-- 卡片 1：百度(淡蓝色系) -->
+                <a href="https://baidu.com" target="_blank" class="nav-card" style="border: 2px solid #e0f2fe; background: #f0f9ff;">
+                   <div style="font-size: 32px; margin-bottom: 8px;">🔍</div>
+                   <span style="color: #0369a1;">百度一下</span>
+                </a>
+                <!-- 卡片 2：B站(粉色系) -->
+                <a href="https://bilibili.com" target="_blank" class="nav-card" style="border: 2px solid #fce7f3; background: #fdf2f8;">
+                    <div style="font-size: 32px; margin-bottom: 8px;">🎬</div>
+                    <span style="color: #be185d;">哔哩哔哩</span>
+                </a>
+                
+            
+                <!-- 卡片 3：GitHub(淡紫色) -->
+                <a href="https://github.com" target="_blank" class="nav-card" style="border: 2px solid #f3e8ff; background: #faf5ff;">
+                    <div style="font-size: 32px; margin-bottom: 8px;">🐱</div>
+                    <span style="color: #6b21a8;">GitHub</span>
+                </a>
+                <!-- 卡片 4：我的照片（之前上传好的照片）（淡绿色系） -->
+                <a href="myphoto.jpg" target="_blank" class="nav-card" style="border: 2px solid #dcfce7; background: #f0fdf4;">
+                    <div style="font-size: 32px; margin-bottom: 8px;">🖼️</div>
+                    <span style="color: #15803d;">我的照片</span>
+                </a>
+            </div>
+             <!-- 导航大盒子结束 -->
+
+
+
+</body>
+</html>
